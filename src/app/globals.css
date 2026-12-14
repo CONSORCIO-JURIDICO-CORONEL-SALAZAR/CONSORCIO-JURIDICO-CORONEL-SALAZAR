@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --cs-bg-a: #25252b;
+  --cs-bg-b: #12121c;
+  --cs-teal: #16282f;
+  --cs-copper: #b8501f;
+  --cs-gold: #f5b54a;
+  --cs-yellow: #ffd23f;
+  --cs-text: #f2eee6;
+  --cs-name: #f2b35e;
+  --cs-muted: #8a857c;
+  --font-display: "Cinzel Variable", "Cinzel", Georgia, serif;
+  --font-body: "Crimson Pro Variable", "Crimson Pro", "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--cs-bg-b);
+}
+
+body {
+  margin: 0;
+  background: var(--cs-bg-b);
+}
+
+/* Clases propias del diseño. Van en la capa "components" para que las
+   utilidades de Tailwind (tracking-*, w-*, hidden…) puedan sobrescribirlas. */
+@layer components {
+  .cs-root {
+    font-family: var(--font-body);
+    color: var(--cs-text);
+    font-size: 18px;
+    background:
+      radial-gradient(ellipse at 0% 0%, var(--cs-teal), transparent 40%),
+      radial-gradient(ellipse at 100% 100%, var(--cs-teal), transparent 40%),
+      linear-gradient(180deg, var(--cs-bg-a), var(--cs-bg-b));
+  }
+  .cs-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+  }
+  .cs-gold-text {
+    background: linear-gradient(100deg, #b8501f 0%, #f5b54a 45%, #ffd23f 60%, #f5b54a 75%, #b8501f 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: cs-shine 8s ease-in-out infinite alternate;
+  }
+  .cs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 0.85rem 1.6rem;
+    border-radius: 2px;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .cs-btn-primary {
+    background: linear-gradient(100deg, #b8501f, #f5b54a);
+    color: #14121a;
+    font-weight: 600;
+  }
+  .cs-btn-primary:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 24px rgba(245, 181, 74, 0.35);
+  }
+  .cs-btn-ghost {
+    border: 1px solid rgba(245, 181, 74, 0.55);
+    color: var(--cs-gold);
+  }
+  .cs-btn-ghost:hover {
+    background: rgba(245, 181, 74, 0.1);
+  }
+  .cs-btn:focus-visible,
+  .cs-link:focus-visible,
+  .cs-input:focus-visible {
+    outline: 2px solid var(--cs-yellow);
+    outline-offset: 3px;
+  }
+  .cs-link {
+    transition: color 0.2s;
+  }
+  .cs-link:hover {
+    color: var(--cs-gold);
+  }
+  .cs-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(245, 181, 74, 0.18);
+    transition: all 0.3s;
+  }
+  .cs-card:hover {
+    border-color: rgba(245, 181, 74, 0.55);
+    transform: translateY(-3px);
+  }
+  .cs-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #b8501f, #f5b54a, #b8501f, transparent);
+  }
+  .cs-rule-blue {
+    height: 1px;
+    background: linear-gradient(90deg, #8fb0db, #fff 40%, transparent);
+  }
+  .cs-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(245, 181, 74, 0.25);
+    color: var(--cs-text);
+    padding: 0.75rem 1rem;
+    border-radius: 2px;
+    font-size: 17px;
+  }
+  .cs-input:focus {
+    border-color: var(--cs-gold);
+  }
+  .cs-ray {
+    position: absolute;
+    width: 360px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 210, 63, 0.9), transparent);
+    pointer-events: none;
+  }
+  .cs-fade {
+    animation: cs-fadein 0.9s ease both;
+  }
+}
+
+@keyframes cs-shine {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes cs-fadein {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cs-gold-text,
+  .cs-fade {
+    animation: none;
+  }
+}

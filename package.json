@@ -1,0 +1,32 @@
+{
+  "name": "coronel-salazar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Coronel Salazar – Consorcio Jurídico",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/cinzel": "^5.3.1",
+    "@fontsource-variable/crimson-pro": "^5.3.1",
+    "@tabler/icons-react": "^3.58.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
